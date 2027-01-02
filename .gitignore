@@ -1,0 +1,29 @@
+# Virtual environments and Python caches
+.venv/
+__pycache__/
+*.py[codz]
+*.egg-info/
+*.egg
+.pytest_cache/
+
+# Local environment secrets and external PDK trees (never commit)
+.env
+.env.*
+!.env.example
+.pdk/
+pdks/
+
+# OS and editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+
+# LaTeX build intermediates
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex*

@@ -1,0 +1,128 @@
+# Pre-registered specification thresholds for Suite A SKY130 AnalogGym operational amplifiers.
+# Every specification must hold across all K=45 PVT corners; objective is worst-corner supply power (minimized).
+circuits:
+  nmcf:
+    objective: power_w
+    # power cap 3.0e-4 W (AnalogGym target) x 2 -> 6.0e-4 W
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 1.2e6,  scale: 1.2e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 6.0e-4, scale: 6.0e-4}
+  smc:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 1.5e6,  scale: 1.5e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 2.0e-4, scale: 2.0e-4}
+  nmcnr:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 1.2e6,  scale: 1.2e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 4.0e-4, scale: 4.0e-4}
+  affc:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 2.0e6,  scale: 2.0e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 2.0e-4, scale: 2.0e-4}
+  # Same rule: AnalogGym RGNN_RL targets verbatim (ckt_graphs.py, GraphAMP<name>),
+  # every spec at every one of the 45 conditions, worst-case power minimised; the
+  affc2:   # AFFC with AnalogGym's output-device range (M12 gmf2_PMOS in [100, 500])
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 2.0e6,  scale: 2.0e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 2.0e-4, scale: 2.0e-4}
+  dfcfc1:
+    objective: power_w
+    # robust-feasible): power cap 3.0e-4 W (AnalogGym target) x 2 -> 6.0e-4 W
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 1.05e6, scale: 1.05e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 6.0e-4, scale: 6.0e-4}
+  dfcfc2:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 4.0e6,  scale: 4.0e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 2.5e-4, scale: 2.5e-4}
+  pfc:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 1.0e6,  scale: 1.0e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 3.0e-4, scale: 3.0e-4}
+  acbc:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 1.0e6,  scale: 1.0e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 2.0e-4, scale: 2.0e-4}
+  cfcc:
+    objective: power_w
+    specs:
+      - {metric: gain_db,   direction: ge, threshold: 130.0,  scale: 10.0}
+      - {metric: ugf_hz,    direction: ge, threshold: 4.0e6,  scale: 4.0e6}
+      - {metric: pm_deg,    direction: ge, threshold: 60.0,   scale: 30.0}
+      - {metric: cmrr_db,   direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_p_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: psrr_n_db, direction: ge, threshold: 80.0,   scale: 10.0}
+      - {metric: power_w,   direction: le, threshold: 2.0e-4, scale: 2.0e-4}
+  # AnalogGym RGNN_RL Basic_LDO targets (ckt_graphs.GraphLDOtestbench) with the declared
+  # deviations of addendum D: quiescent power at 55 mA (the RL measurement includes the load
+  # current), no minimum-load power cap (infeasible by construction), load regulation and offset
+  # from two operating points, LNR covered by the DC PSRR spec.  Every spec at every one of the 45
+  # LDO conditions (VDD x {0.95, 1.0, 1.05}); worst-case quiescent power minimised.
+  ldo:
+    objective: power_q_w
+    vdd_scales: [0.95, 1.0, 1.05]
+    specs:
+      - {metric: vos_max_v,    direction: le, threshold: 2.0e-3,  scale: 2.0e-3}
+      - {metric: vos_min_v,    direction: le, threshold: 2.0e-3,  scale: 2.0e-3}
+      - {metric: ldr,          direction: le, threshold: 0.1,     scale: 0.1}
+      - {metric: power_q_w,    direction: le, threshold: 9.0e-5,  scale: 9.0e-5}
+      - {metric: psrr_max_db,  direction: le, threshold: -40.0,   scale: 10.0}
+      - {metric: psrr_min_db,  direction: le, threshold: -40.0,   scale: 10.0}
+      - {metric: gbw_max_hz,   direction: ge, threshold: 2.0e6,   scale: 2.0e6}
+      - {metric: gbw_min_hz,   direction: ge, threshold: 2.0e6,   scale: 2.0e6}
+      - {metric: pm_max_deg,   direction: ge, threshold: 60.0,    scale: 30.0}
+      - {metric: pm_min_deg,   direction: ge, threshold: 60.0,    scale: 30.0}
+      - {metric: undershoot_v, direction: le, threshold: 0.1,     scale: 0.1}
+      - {metric: overshoot_v,  direction: le, threshold: 0.1,     scale: 0.1}
